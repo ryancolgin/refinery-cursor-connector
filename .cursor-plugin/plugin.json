@@ -1,0 +1,12 @@
+{
+  "name": "the-refinery",
+  "displayName": "The Refinery",
+  "version": "0.1.0",
+  "description": "A second set of design eyes for AI-built websites. Review a public page, prioritize UX and visual design fixes, and verify changes with The Refinery on Apify.",
+  "author": {"name": "Atlas"},
+  "homepage": "https://therefinery.design",
+  "logo": "assets/logo.png",
+  "keywords": ["design-review", "ux-audit", "website-design", "visual-qa", "mobile", "apify"],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json"
+}
