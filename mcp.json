@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "refinery-apify": {
+      "url": "https://mcp.apify.com?tools=fetch-actor-details,call-actor,get-actor-run,get-key-value-store-record,get-dataset-items"
+    }
+  }
+}
