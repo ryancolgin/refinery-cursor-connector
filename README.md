@@ -18,20 +18,37 @@ This connector is prepared for independent distribution, not an official Cursor 
 
 ### Option A: local plugin (includes the design-review skill)
 
-1. Download the connector ZIP or clone its standalone repository when published.
-2. Copy the extracted `the-refinery` folder to `~/.cursor/plugins/local/the-refinery` on macOS/Linux, or `%USERPROFILE%\.cursor\plugins\local\the-refinery` on Windows. Verify that `.cursor-plugin/plugin.json` is at the root of that folder.
+1. Download this repository as a ZIP (Code → Download ZIP) or clone it.
+2. Rename the extracted repository folder to `the-refinery`, then copy it to `~/.cursor/plugins/local/the-refinery` on macOS/Linux, or `%USERPROFILE%\.cursor\plugins\local\the-refinery` on Windows. Verify that `.cursor-plugin/plugin.json` is at the root of that folder.
 3. Restart Cursor or reload its window. Look for The Refinery under installed/local plugins, enable its MCP connection and authenticate with your own Apify account. Your organization may restrict local plugins.
 4. Keep write-tool approval enabled. Run the metadata-only test below before an actual review.
 
 ### Option B: direct MCP connection (no plugin skill required)
 
-[Connect Refinery MCP to Cursor](https://cursor.com/install-mcp?name=refinery-apify&config=eyJ1cmwiOiJodHRwczovL21jcC5hcGlmeS5jb20%2FdG9vbHM9ZmV0Y2gtYWN0b3ItZGV0YWlscyxjYWxsLWFjdG9yLGdldC1hY3Rvci1ydW4sZ2V0LWtleS12YWx1ZS1zdG9yZS1yZWNvcmQsZ2V0LWRhdGFzZXQtaXRlbXMifQ%3D%3D)
+**Manual setup — verified in Cursor**
 
-This opens Cursor's MCP configuration; it does not run a review or charge your account. Review the requested permissions before signing in. This route installs the MCP tools only, not the plugin's review skill. Use the prompt below to apply equivalent review instructions. If the installation link does not open, add the server manually in Cursor's MCP configuration using the included `mcp.json` (merge with the existing configuration; do not overwrite other servers). Do not install both options.
+1. If you installed the local plugin first, disable its MCP connection temporarily. Do not uninstall it or sign out.
+2. Open Cursor’s global MCP configuration (`~/.cursor/mcp.json` on macOS/Linux; `%USERPROFILE%\.cursor\mcp.json` on Windows). If you cannot find the settings, ask Cursor to merge the configuration below into that file, preserving existing entries and credentials.
+3. Add the following server to `mcpServers`. If the file already has servers, merge this entry into the existing object instead of replacing the file.
+
+```json
+{
+  "mcpServers": {
+    "refinery-apify-direct": {
+      "url": "https://mcp.apify.com/?tools=fetch-actor-details,call-actor,get-actor-run,get-key-value-store-record,get-dataset-items"
+    }
+  }
+}
+```
+
+4. Save, restart Cursor, find **Refinery Apify Direct** under MCPs, and sign into your own Apify account. Review the OAuth consent screen; it may request full account API access. Keep write-tool approvals enabled.
+5. Start a new chat and run the metadata-only test below. No run or purchase is required. The manual setup was verified December 31, 2026; it retrieved the Actor input schema, $1 pricing and cost-cap tool schema.
+
+Optional: [Open Cursor’s one-click installation link](https://cursor.com/install-mcp?name=refinery-apify&config=eyJ1cmwiOiJodHRwczovL21jcC5hcGlmeS5jb20%2FdG9vbHM9ZmV0Y2gtYWN0b3ItZGV0YWlscyxjYWxsLWFjdG9yLGdldC1hY3Rvci1ydW4sZ2V0LWtleS12YWx1ZS1zdG9yZS1yZWNvcmQsZ2V0LWRhdGFzZXQtaXRlbXMifQ%3D%3D). If it closes without adding a connection, use the verified manual setup. Do not enable duplicate connections. The direct option installs tools only, not the local plugin skill.
 
 **Metadata-only test:**
 
-> Using the refinery-apify MCP connection, fetch details for exactly atlasmakes/website-design-audit. Confirm the current public URL input schema, pricing, account eligibility if available, and that call-actor supports callOptions.maxTotalChargeUsd. Do not run anything or spend money.
+> Using only the refinery-apify-direct MCP connection (or the one-click connection, if installed), fetch details for exactly atlasmakes/website-design-audit. Confirm the current public URL input schema, pricing, account eligibility if available, and that call-actor supports callOptions.maxTotalChargeUsd. Do not run anything, buy credits, change files or spend money.
 
 **Review prompt:**
 
